@@ -403,3 +403,12 @@ Running processes, open handles, services and scheduled tasks are checked by the
 - **Highlighted:** updates installed or failed, apps installed or removed, drivers that did not load, and startup changes before the chosen day, closest first. Startup changes are new services (Service Control Manager 7045, added to the timeline for this).
 - **Wording rules, checked by tests:** every highlight starts "Possibly related" and the summary says they are "not proven causes". No text uses "caused", "root cause", "defective", "faulty", "bad driver" or "culprit". A driver that did not load is described as something that "can matter, or can be harmless". A driver is never judged by its age or signature.
 - **Nothing changes and nothing is downloaded:** the flow only reads the timeline (D-034). It lives on the Maintenance page next to the startup items it refers to.
+
+## D-036 No weekly Dependabot version updates
+**Accepted** (2026-12-23, user decision). Supersedes the version-update part of D-012.
+
+`.github/dependabot.yml` is removed. The repo is not being worked on, and the weekly runs and the CI they start are noise. This doesn't change the alerts and security updates from D-012; those are repository settings.
+
+If version updates come back, keep the two exclusions that file recorded:
+- The SDK pin in `global.json` stays manual. Cloud sessions install Ubuntu's 10.0.1xx SDK, and a newer feature band would break them.
+- `VPK_VERSION` in `release.yml` is bumped by hand, together with the Velopack package.
